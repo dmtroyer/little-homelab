@@ -1,0 +1,234 @@
+:root {
+  --ink: #493031;
+  --brown: #62413b;
+  --paper: #fff7e6;
+  --foam: #d8f3e6;
+  --teal: #36877c;
+  --border: #dfc49e;
+  --round: "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  color: var(--ink);
+  font: 16px/1.35 "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 600;
+  background: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+[hidden] {display:none!important}
+.symbols {position:absolute;width:0;height:0}
+button, input {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button {
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:0;padding:0;font-family:var(--round);font-weight:700;
+  transition:background .14s, transform .14s, border-color .14s;
+}
+button:disabled {cursor:default}
+button:disabled svg {opacity:.42}
+button:focus-visible {outline:3px solid #0d857f;outline-offset:3px}
+button svg:not(.art),.inventory-title>svg,#tip svg,.saved svg {
+  width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;
+}
+button svg, #stage text {pointer-events:none}
+main {height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,26vw,412px)}
+.room {position:relative;min-width:0;isolation:isolate;overflow:hidden;background:#f5c18f;container-type:size}
+#stage {position:absolute;inset:0;width:100%;height:100%;touch-action:none;font-family:var(--round);overflow:visible}
+#stage [data-device], #stage [data-wire] {cursor:grab}
+#stage [data-port], #stage [data-button],#stage [data-cat], #stage [data-unit] {cursor:pointer}
+#stage .panning {cursor:move}
+#stage [data-port]:hover .ring, .lit .ring, #stage [data-button]:hover .ring {stroke:#ffdf81;stroke-width:3px}
+#stage .candidate .ring {stroke:#77efdc;stroke-width:2.5}
+#stage [data-device]:hover .face {stroke:#acaab3}
+#stage .active-slot {fill:#6dc5af;fill-opacity:.24;stroke:#85f6d5;stroke-width:3;stroke-dasharray:9 6}
+#stage .boot .led {animation:blink .55s steps(1) infinite}
+#stage .flicker {animation:blink 1.31s steps(1) infinite}
+#stage .steam {animation:steam 4.6s ease-out infinite}
+#stage .breath {transform-origin:bottom;transform-box:fill-box;animation:breathe 4.8s ease-in-out infinite}
+#stage .snore {animation:float 4.5s ease-in-out infinite}
+#stage .settle {animation:settle .35s ease-out}
+@keyframes blink {32%,51%,80%{opacity:.3}40%,60%,86%{opacity:1}}
+@keyframes steam {0%,100%{opacity:0}40%,58%{opacity:.7}100%{transform:translate(3px,-20px)}}
+@keyframes breathe {50%{transform:scaleY(1.045)}}
+@keyframes float {0%{transform:translateY(4px);opacity:.05}45%{opacity:.9}100%{transform:translate(5px,-8px);opacity:.05}}
+@keyframes settle {0%{transform:translateY(-1px)}25%{transform:translateY(2px)}55%{transform:translateY(-.5px)}}
+.reduced * {animation:none!important;transition:none!important}
+header {position:absolute;inset:clamp(13px,2.6cqh,34px) clamp(14px,2.35cqw,38px) auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+h1,h2,h3,strong {font-family:var(--round);font-weight:800;line-height:1.15}
+h1 {display:flex;align-items:center;gap:.28em;font-size:clamp(19px,min(3.15cqw,4.25cqh),48px);letter-spacing:-.045em;text-shadow:0 2px 0 #fff0c9}
+h1 svg {width:1.46em;height:1.46em}
+.tools {display:flex;gap:clamp(6px,1cqw,14px);pointer-events:auto}
+.floating,.square {
+  background:#fff4d9;border:2.5px solid var(--brown);border-radius:16px;
+  box-shadow:0 3px 0 #744238,0 5px 9px #632c2426,inset 0 2px 0 #fff9ed;
+}
+.square {width:clamp(36px,5.3cqh,52px);aspect-ratio:1;border-radius:30%}
+.square:hover:not(:disabled),.floating button:hover:not(:disabled,[aria-pressed=true]) {background:#ffe5b7}
+.square:active:not(:disabled), .card:active:not(:disabled) {transform:translateY(2px)}
+.floating {position:absolute;display:flex;align-items:center;bottom:clamp(13px,3cqh,44px)}
+.view {left:50%;transform:translateX(-50%);padding:4px;gap:3px;border-radius:20px}
+.view button {height:clamp(36px,5.2cqh,56px);padding:0 clamp(16px,2.5cqw,36px);gap:9px;border-radius:14px;font-size:clamp(15px,2cqh,21px)}
+.view button[aria-pressed=true] {background:#368c82;color:#fffbee;box-shadow:inset 0 -3px 0 #236a64,inset 0 0 0 2px #276660}
+.zoom {right:2.6%;padding:3px;border-radius:15px;bottom:calc(clamp(13px,3cqh,44px) + 5px)}
+.zoom button {height:clamp(30px,4.2cqh,45px);min-width:clamp(30px,4cqh,42px);border-radius:10px}
+.zoom button svg {width:19px}
+#zoomReset {font-size:14px;width:3.4em}
+aside {
+  --space:clamp(18px,2vw,30px);
+  background:linear-gradient(93deg,#ffefd5,transparent 5%),var(--paper);
+  border-left:3px solid var(--brown);padding:clamp(20px,3.4vh,40px) var(--space) 15px;
+  display:flex;flex-direction:column;overflow:auto;gap:clamp(16px,2.9vh,38px);box-shadow:-5px 0 16px #4a252617;z-index:2;
+}
+.inventory-title {display:flex;align-items:center;gap:11px;border-bottom:2px solid #edd7b6;padding-bottom:clamp(16px,2.5vh,28px)}
+.inventory-title>svg {width:36px;height:36px}
+h2 {font-size:clamp(26px,2.15vw,34px);letter-spacing:-.035em}
+#helpBtn {margin-left:auto;color:#89604d;width:32px;height:34px}
+#helpBtn:hover {color:var(--teal)}
+#helpBtn svg {width:26px;height:26px}
+h3 {font-size:clamp(18px,1.43vw,22px);letter-spacing:-.02em;margin-bottom:clamp(10px,1.75vh,20px)}
+#items {display:grid;gap:clamp(9px,1.4vh,17px)}
+.card,#cables button {
+  border:2px solid var(--border);background:#fffdf4;border-radius:16px;
+  box-shadow:0 3px 0 #e7cda8;touch-action:none;
+}
+.card {width:100%;height:clamp(63px,8.1vh,98px);padding:0 3%;justify-content:flex-start;gap:3%;text-align:left;cursor:grab}
+.card:disabled {opacity:.52;box-shadow:none;cursor:default}
+.card:hover:not(:disabled),#cables button:hover {border-color:#b68460;background:#fff7dc}
+.card[aria-pressed=true]:not(:disabled),#cables button[aria-pressed=true] {background:var(--foam);border-color:var(--teal);box-shadow:0 3px 0 #36877c}
+.card .art {width:40%;max-height:85%;overflow:visible}
+.card span {font-size:clamp(16px,1.26vw,20px);line-height:1.55}
+.card small {font:600 clamp(12px,.97vw,15px)/1.35 "Avenir Next",system-ui,sans-serif;color:#89695b;display:block;white-space:nowrap}
+.card b {font-size:14px;margin-left:auto;border-radius:10px;background:#f6e6cc;padding:4px 7px;white-space:nowrap}
+#cables {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cables button {flex-direction:column;gap:4px;height:clamp(84px,12vh,134px);font-size:clamp(15px,1.2vw,18px);touch-action:manipulation}
+#cables .art {height:55%;width:90%}
+#palette {display:flex;justify-content:space-between;margin:clamp(16px,2.5vh,28px) 2px 3px;gap:4px}
+#palette button {background:var(--color);border-radius:50%;width:9.6%;aspect-ratio:1;border:2px solid #4e302e55;box-shadow:inset 0 2px 0 #ffffff4d}
+#palette button:hover {transform:scale(1.1)}
+#palette [aria-pressed=true] {outline:2.5px solid var(--ink);outline-offset:2px}
+#palette button svg {width:85%;height:85%;stroke-width:3.5;visibility:hidden}
+#palette button[aria-pressed=true] svg {visibility:visible}
+#tip {margin-top:auto;display:flex;gap:10px;border-radius:16px;padding:16px 14px;background:#ffedbd;border:2px solid #f2d49c;color:#684434}
+#tip svg {width:29px;height:29px;margin-top:-3px}
+#tip p {font-size:14px;margin-top:4px;line-height:1.45}
+.saved {display:flex;justify-content:center;align-items:center;gap:7px;font-size:13px;color:#886e5c;margin-top:-5px}
+#tip[hidden]+.saved {margin-top:auto}
+.saved svg {width:18px;height:18px}
+#notice,#tooltip {border-radius:14px;color:#fff8de;background:#392c38f5;box-shadow:0 3px 10px #33132f30;font-size:15px;text-align:center}
+#tooltip {max-width:calc(100vw - 8px)}
+#notice {position:absolute;top:10%;left:50%;transform:translateX(-50%);padding:10px 16px;display:flex;align-items:center;gap:12px;width:max-content;max-width:92%;z-index:4}
+#notice button {flex-shrink:0}
+#notice button svg {width:18px}
+#notice .disconnect {font-size:13px;border-bottom:1px solid;line-height:1.6}
+#tooltip {position:fixed;padding:7px 13px;font-size:13px;z-index:6;pointer-events:none}
+#ghost {pointer-events:none;position:fixed;width:210px;transform:translate(-50%,-58%);opacity:.9;z-index:8;filter:drop-shadow(0 8px 4px #130b2244)}
+body.dragging, body.dragging * {cursor:grabbing!important}
+body.returning aside {box-shadow:inset 0 0 0 4px #36877c}
+dialog {width:min(470px,92vw);max-height:90dvh;border:3px solid var(--brown);background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--brown);padding:26px}
+dialog::backdrop {background:#251a2e75}
+dialog form {float:right}
+dialog p {font-size:15px;margin-top:16px;font-weight:500}
+dialog label {display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+dialog input {width:21px;height:21px;accent-color:var(--teal)}
+.danger {background:#a54539;border-radius:12px;color:white;padding:10px 16px;margin-top:24px}
+@media (max-height:780px) and (min-width:901px) {
+  aside {gap:16px;padding-block:18px 12px}
+  #tip {padding:10px;font-size:14px} #tip p{font-size:13px}
+  .inventory-title {padding-bottom:12px}
+  #palette {margin-top:16px}
+  .card {height:clamp(54px,8.35vh,66px)}
+}
+@media (max-width:900px) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 11/10) {
+  main {display:flex;flex-direction:column;height:auto;min-height:100dvh}
+  .room {width:100%;height:clamp(54dvh,92vw,68dvh);position:sticky;top:0;z-index:3}
+  aside {border:0;border-top:3px solid var(--brown);padding:14px 4vw 12px;overflow:visible;gap:16px;flex:1}
+  .inventory-title {border:0;padding:0;gap:7px}
+  .inventory-title>svg {width:27px;height:27px} h2{font-size:23px}
+  #items {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .card {padding:6px;position:relative;flex-direction:column;justify-content:center;gap:0;height:104px;border-radius:12px}
+  .card .art {height:57%;width:95%}
+  .card span {text-align:center;font-size:15px}
+  .card small {font-size:11px}
+  .card b {position:absolute;right:3px;top:3px;font-size:11px;padding:2px 4px}
+  .equipment h3,.cabling h3 {display:none}
+  .cabling {display:flex;align-items:center;gap:18px}
+  #cables {flex:1}
+  #cables button {flex-direction:row;gap:1px;height:57px;font-size:14px;border-radius:12px}
+  #cables .art {width:42%;height:85%}
+  #palette {flex:1;margin:6px}
+  #tip {padding:10px}
+  #tip strong {display:none}
+  #tip p {margin:0;font-size:13px}
+}
+@media (max-width:630px) {
+  .card {padding:3px;height:95px}
+  .card .art {width:100%;height:49%}
+  .card span {font-size:clamp(10px,3vw,15px);white-space:nowrap}
+  .card small {font-size:clamp(9px,2.6vw,11px)}
+  .card b {font-size:10px;padding:1px 3px}
+  .cabling {display:block}
+  #palette {margin:16px 8px 2px}
+  #palette button {max-width:34px}
+}
+@container (max-width:670px) {
+  header {top:10px;left:12px;right:12px}
+  h1 {font-size:clamp(15px,4.2cqw,22px)}
+  .square {width:32px;border-radius:11px;border-width:2px}
+  .square svg {width:17px!important;height:17px!important}
+  .floating {bottom:12px;border-radius:14px;padding:2px;border-width:2px}
+  .view {left:4%;transform:none;gap:1px}
+  .view button {font-size:14px;padding:0 12px;gap:6px;border-radius:10px;height:32px}
+  .view button svg {width:16px}
+  .zoom {right:4%}
+  .zoom button {min-width:28px;height:32px}
+  #zoomReset {font-size:12px}
+  #notice {font-size:12px;top:14%;padding:6px 10px;gap:7px}
+}
+#stage .hovered .ring, #stage .hovered .outline {stroke:#fff4ad}
+#stage .hovered .outline {stroke-width:16}
+.danger:disabled {opacity:.5}
+@media (max-width:460px) {
+  #tooltip {display:none}
+}
+
+@media (max-width:630px) and (max-aspect-ratio: 13/10) {
+  .room {height:clamp(51dvh,115vw,66dvh)}
+}
+@media (max-height:600px) and (min-aspect-ratio: 13/10) {
+  main {grid-template-columns:minmax(0,1fr) clamp(205px,30vw,300px)}
+  aside {gap:12px;padding:10px 13px}
+  .inventory-title {padding:0;gap:8px;border:none}
+  .inventory-title>svg {width:24px;height:24px}
+  h2 {font-size:20px}
+  #items {gap:6px}
+  .card {height:clamp(43px,12dvh,59px);border-radius:10px;gap:4%}
+  .card .art {width:36%}
+  .card span,#cables button {font-size:clamp(11px,1.55vw,13px)}
+  .card small {font-size:10px}
+  .card b {font-size:10px;padding:2px 4px}
+  #cables {gap:6px}
+  #cables button {height:clamp(55px,15dvh,70px);gap:0;border-radius:10px}
+  #palette {margin:12px 2px 5px;gap:2px}
+  #palette button {width:10.5%;border-width:1px}
+  #tip {padding:7px;gap:6px}
+  #tip p {font-size:12px;margin:0}
+  #tip svg {width:22px}
+  .equipment h3,.cabling h3,#tip strong {display:none}
+  #notice {top:16%;font-size:12px;padding:6px 10px}
+}
+@container (max-height:480px) {
+  .floating {bottom:6px}
+  .view button,.zoom button {height:28px}
+  .view button {font-size:13px;padding-inline:9px}
+  header {top:6px}
+  .square {width:30px}
+}
+.zoomed h1 {
+  border-radius:14px; background:#fff0cfef;
+  box-shadow:0 2px 6px #4930312e;padding:.1em .5em .1em .25em;
+  font-size:clamp(15px,2.4cqw,28px);
+}
+.zoomed #stage {cursor:move}
+
+#stage [role=button]:focus-visible {outline:3px solid #ffdf81;outline-offset:1px}

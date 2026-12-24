@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Little Homelab checks</title>
+<h1>Little Homelab</h1>
+<output>Checking rack rules…</output>
+<script>
+  window.addEventListener("error", event => {
+    document.querySelector("output").textContent = event.message;
+  });
+</script>
+<script src="../lab.js"></script>
+<script src="lab.test.js"></script>
+</html>

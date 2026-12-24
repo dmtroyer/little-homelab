@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffe1b4">
+  <title>Little Homelab</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="room.js"></script>
+  <script defer src="hardware.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="cables.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m4-11q7 7 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h10q7 0 7 7v2"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M10 2h4l1 3 2 1 3-.5 2 3.5-2 2v2l2 2-2 3.5-3-.5-2 1-1 3h-4l-1-3-2-1-3 .5L2 15l2-2v-2L2 9l2-3.5 3 .5 2-1z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.7M12 17h.01"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="front" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M3 12h18M6 8h1m3 0h1m-5 8h1m3 0h1"/></symbol>
+  <symbol id="rear" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M6 8h3m-3 4h3m-3 4h3m5-8v8m4-8v8"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="bulb" viewBox="0 0 32 32"><path fill="#ffc859" d="M12 24c0-4-5-5-5-11a9 9 0 0 1 18 0c0 6-5 7-5 11z"/><path d="M13 28h6m-3-5v-7m-3-3 3 3 3-3M2 12h1m26 0h1M5 4l1 1m20 0 1-1"/></symbol>
+  <symbol id="box" viewBox="0 0 36 36"><path fill="#eda55a" d="m2 10 16-7 16 7v17l-16 7-16-7z"/><path fill="#ffc878" d="m2 10 16 7v17L2 27z"/><path fill="#ffdc94" d="m2 10 16-7 16 7-16 7z"/><path fill="#fff1b6" stroke-width="1.5" d="m10 6.5 16 7v7l3.5-1.6v-7l-16-7z"/><path d="m6 23 5 2"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 14 1 4.5 4.5 0 0 1 0 9zM9 13l2 2 4-4"/></symbol>
+</svg>
+<main>
+  <section class="room" aria-label="Homelab">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" aria-label="6U rack under a desk"></svg>
+    <header>
+      <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none" stroke="#492f32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 18Q26 2 41 3Q40 17 26 16M25 17Q25 5 12 6Q12 17 25 17" fill="#9bc76b"/>
+<rect x="4" y="32" width="44" height="16" rx="5" fill="#448f88"/>
+<rect x="4" y="17" width="44" height="15" rx="5" fill="#6cc9b4"/>
+<path d="M10 21h29M10 36h29" stroke="#fff" stroke-width="2" opacity=".32"/>
+<path d="M29 25h11m-11 15h11"/>
+<path d="M12 25h.1m-.1 15h.1" stroke="#fff68e" stroke-width="5"/>
+<path d="M19 25h.1m-.1 15h.1" stroke="#fff9d8" stroke-width="4"/>
+</svg>Little Homelab</h1>
+      <div class="tools">
+        <button id="undoBtn" class="square" aria-label="Undo" title="Undo (Ctrl or ⌘ Z)" disabled><svg><use href="#undo"/></svg></button>
+        <button id="soundBtn" class="square" aria-label="Mute sound" title="Mute sound"><svg><use href="#sound"/></svg></button>
+        <button id="settingsBtn" class="square" aria-label="Settings" title="Settings"><svg><use href="#gear"/></svg></button>
+      </div>
+    </header>
+    <div class="view floating" aria-label="Rack side">
+      <button data-view="front"><svg><use href="#front"/></svg>Front</button>
+      <button data-view="rear"><svg><use href="#rear"/></svg>Rear</button>
+    </div>
+    <div class="zoom floating">
+      <button id="zoomOut" aria-label="Zoom out" title="Zoom out"><svg><use href="#minus"/></svg></button>
+      <button id="zoomReset" aria-label="Reset zoom" title="Reset zoom">100%</button>
+      <button id="zoomIn" aria-label="Zoom in" title="Zoom in"><svg><use href="#plus"/></svg></button>
+    </div>
+    <div id="notice" role="status" hidden><span></span><button aria-label="Cancel" title="Cancel (Esc)"><svg><use href="#cross"/></svg></button></div>
+  </section>
+  <aside id="inventory">
+    <div class="inventory-title">
+      <svg><use href="#box"/></svg><h2>Inventory</h2>
+      <button id="helpBtn" aria-label="How to play" title="How to play"><svg><use href="#help"/></svg></button>
+    </div>
+    <section class="equipment">
+      <h3>Equipment</h3>
+      <div id="items"></div>
+    </section>
+    <section class="cabling">
+      <h3>Cables</h3>
+      <div id="cables">
+        <button data-cable="ethernet">Ethernet</button>
+        <button data-cable="power">Power</button>
+      </div>
+      <div id="palette" role="group" aria-label="Ethernet cable color"></div>
+    </section>
+    <div id="tip"><svg><use href="#bulb"/></svg><div><strong>Quick tip</strong><p></p></div></div>
+    <small class="saved"><svg><use href="#save"/></svg><span>Saved locally</span></small>
+  </aside>
+</main>
+<div id="tooltip" hidden></div>
+<div id="ghost" hidden></div>
+<dialog id="helpDialog">
+  <form method="dialog"><button aria-label="Close"><svg><use href="#cross"/></svg></button></form>
+  <h2>How to play</h2>
+  <p><b>Build your rack.</b> Drag a device into a free slot, or select it and tap the slot. Drag installed hardware by its face to move it, or drop it back in Inventory to remove it.</p>
+  <p><b>Bring it online.</b> Install the power distribution unit (PDU) and choose Power. Connect AC IN to the wall outlet on the right. Connect the switch and servers to the PDU’s six outlets, then press their power buttons on the front.</p>
+  <p><b>Patch your network.</b> Mount the passive patch panel. Connect the switch to any numbered panel port on the front. On the rear, connect that same number to a server LAN port. Numbers run in reverse on the rear. Each tag shows the cable color on the opposite side. Hover over a cable to trace the link.</p>
+  <p><b>Tidy up.</b> Drag a cable to bend it, or double-click to reset its shape. Click a plug to move it, then click an empty port or disconnect. Drag a plug into empty space to unplug it.</p>
+  <p><b>Look closer.</b> Zoom with + and −, then drag the background to pan. Esc cancels an action. Undo with Ctrl / ⌘ Z.</p>
+</dialog>
+<dialog id="settingsDialog">
+  <form method="dialog"><button aria-label="Close"><svg><use href="#cross"/></svg></button></form>
+  <h2>Settings</h2>
+  <label>Sound effects &amp; fans <input type="checkbox" id="audioSetting"></label>
+  <label>Reduce motion <input type="checkbox" id="motionSetting"></label>
+  <label>Show quick tips <input type="checkbox" id="tipsSetting"></label>
+  <button id="clearBtn" class="danger">Empty rack</button>
+  <p>Returns all equipment to inventory and removes all cables. You can undo this.</p>
+</dialog>
+</body>
+</html>
